@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 
 // ── PALETTE ──────────────────────────────────────────────────────────────────
 const P = {
@@ -575,7 +575,6 @@ export default function NoorDuas() {
   const [checked, setChecked] = useState([]);
   const [copied, setCopied] = useState(false);
   const [search, setSearch] = useState("");
-  const [showArabic, setShowArabic] = useState(true);
   const [nextPrayer, setNextPrayer] = useState(null);
 
   // ── Prayer times state ──
@@ -652,7 +651,6 @@ export default function NoorDuas() {
 
   const toggleFav = (id) => setFavs(p => p.includes(id) ? p.filter(f => f !== id) : [...p, id]);
   const toggleCheck = (id) => setChecked(p => p.includes(id) ? p.filter(c => c !== id) : [...p, id]);
-  const toggleReminder = (id) => setReminders(p => p.map(r => r.id === id ? { ...r, enabled: !r.enabled } : r));
 
   const allCats = ["All", ...CATEGORIES];
   const filteredDuas = DUAS.filter(d => {
@@ -941,7 +939,7 @@ function OccasionalPage({ duas, favs, toggleFav, setOpenDua }) {
         <div key={cat} style={{ marginBottom: 20 }}>
           <div style={{ fontFamily: "'Lato',sans-serif", fontSize: 11, fontWeight: 700,
             color: P.pink3, textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 10,
-            paddingLeft: 4, borderLeft: `3px solid ${P.pink2}`, paddingLeft: 8 }}>
+            borderLeft: `3px solid ${P.pink2}`, paddingLeft: 8 }}>
             {cat}
           </div>
           {ds.map((dua, i) => (
@@ -1289,7 +1287,6 @@ function SunnahPage() {
 // ── PROPHETS PAGE ─────────────────────────────────────────────────────────────
 function ProphetsPage() {
   const [openP, setOpenP] = useState(null);
-  const prophets = [...new Set(PROPHET_DUAS.map(d => d.prophet))];
   return (
     <div style={{ padding: "16px 16px 0" }}>
       <div style={{ fontFamily: "'Playfair Display',serif", fontSize: 20, fontWeight: 700, color: P.text, marginBottom: 4 }}>
